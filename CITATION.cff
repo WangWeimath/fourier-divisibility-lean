@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: >-
+  Cite the version of this software used for verification. For the mathematics,
+  also cite the paper listed under references.
+type: software
+title: "Fourier divisibility and partial modular symbols in Lean 4"
+authors:
+  - family-names: Wang
+    given-names: Wei
+version: "0.1.0"
+license: Apache-2.0
+abstract: >-
+  Lean 4 proofs of the local determinant estimates on partial modular symbols
+  in Appendices A and B of arXiv:2612.46162, including the two finite systems
+  modulo 625. The application to classical Hecke matrices takes the classical
+  comparison data as explicit hypotheses.
+keywords:
+  - Lean 4
+  - Mathlib
+  - modular forms
+  - partial modular symbols
+  - Hecke operators
+  - p-adic analysis
+references:
+  - type: unpublished
+    title: "Divisibility of Fourier coefficients and the U_p-operator on weakly holomorphic modular forms"
+    authors:
+      - family-names: Wang
+        given-names: Wei
+    year: 2026
+    doi: 10.48550/arXiv.2612.46162
+    url: "https://arxiv.org/abs/2612.46162v1"
+    notes: "arXiv:2612.46162v1, 29 December 2026."

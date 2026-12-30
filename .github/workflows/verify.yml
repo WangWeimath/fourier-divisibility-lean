@@ -1,0 +1,47 @@
+name: Lean verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      replay:
+        description: Replay all modules serially after verification
+        type: boolean
+        default: false
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  proofs:
+    runs-on: ubuntu-latest
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Set up Lean and build the library and finite checker
+        uses: leanprover/lean-action@v1
+        with:
+          build: "true"
+          build-args: "PaperLean checkFive"
+          test: "false"
+          lint: "false"
+      - name: Check examples and axiom dependencies
+        run: |
+          lake env lean examples/LevelFour.lean
+          lake env lean scripts/CommonAudit.lean
+          lake env lean scripts/AppendixAudit.lean
+      - name: Verify the two finite systems modulo 625
+        run: |
+          lake exe checkFive --emit
+          lake env lean --run scripts/CompareWitnesses.lean
+      - name: Replay the compiled proof library
+        if: github.event_name == 'workflow_dispatch' && inputs.replay
+        run: lake env lean --run scripts/ReplayAll.lean

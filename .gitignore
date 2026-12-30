@@ -1,0 +1,13 @@
+/.lake/
+/local/
+/releases/
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
+/PaperLean-Appendices*.zip
+/PaperLean-English*.zip
+
+# Keep manuscript sources and dated research notes local.
+/*.tex
+/*-????-??-??.md
